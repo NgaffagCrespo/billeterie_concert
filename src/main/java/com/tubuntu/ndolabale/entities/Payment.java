@@ -23,6 +23,7 @@ public class Payment {
     @Column(length = 36, updatable = false, nullable = false)
     private String id;
 
+    @Column(updatable = false, nullable = false)
     private String paymentNumber;
 
     @Enumerated(EnumType.STRING)
@@ -37,10 +38,16 @@ public class Payment {
     @Column(length = 36, updatable = false, nullable = false, unique = true)
     private String merchantReferenceId;
 
+    private String customerEmail;
+
+    private String customerName;
+
+    private String notifNumber;
+
     @Enumerated(EnumType.STRING)
     private PaymentCurrency currency;
 
-    private LocalDateTime expiredDate;
+    private LocalDateTime expiryDate;
 
     private LocalDateTime orderDate;
 

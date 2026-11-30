@@ -9,7 +9,8 @@ public enum PaymentStatus {
     FAILED("FAILED"),
     CANCELED("CANCELED"),
     CREATED("CREATED"),
-    INITIALIZED("INITIALISED");
+    INITIALIZED("INITIALISED"),
+    MANUAL("MANUAL");
 
     private final String value;
 

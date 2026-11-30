@@ -1,9 +1,8 @@
 package com.tubuntu.ndolabale.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
+import com.tubuntu.ndolabale.entities.enumeration.PaymentStatus;
+import com.tubuntu.ndolabale.serializable.StringListConverter;
+import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 
@@ -24,14 +23,23 @@ public class Receipt {
     @Column(length = 36, updatable = false, nullable = false)
     private String id;
 
-    private LocalDateTime createdAt;
-
+    @Convert(converter = StringListConverter.class)
+    @Column(columnDefinition = "jsonb")
     private List<String> ticketIds;
 
+    @Column(updatable = false, unique = true)
     private String paymentId;
 
-    @Column(length = 5, updatable = false, nullable = false, unique = true)
+    @Column(length = 5, updatable = false, unique = true)
     private String ticketCode;
+
+    @Column(length = 36, updatable = false, unique = true)
+    private String orderTransactionId;
+
+    @Enumerated(EnumType.STRING)
+    private PaymentStatus paymentStatus;
+
+    private LocalDateTime createdAt;
 
     @PrePersist
     private void ensureId() {
