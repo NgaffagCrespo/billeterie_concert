@@ -34,7 +34,9 @@ public class TicketServiceImpl implements TicketService {
             "unitPrice",
             "stock",
             "ticketStatus",
-            "ticketRequest"
+            "ticketRequest",
+            "ticketSearchRequest",
+            "ticketId"
     };
 
     private final TicketMapper ticketMapper;
@@ -259,7 +261,7 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketUpdateRequestAndTicketId(TicketUpdateRequest ticketUpdateRequest) {
         if (ticketUpdateRequest == null) {
-            throw new RequiredFieldException("ticketUpdateRequest");
+            throw new RequiredFieldException(UPDATABLE_FIELDS[5]);
         }
         checkTicketId(ticketUpdateRequest.ticketId());
     }
@@ -322,7 +324,7 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketSearchRequest(TicketSearchRequest ticketSearchRequest) {
         if (ticketSearchRequest == null) {
-            throw new RequiredFieldException("ticketSearchRequest");
+            throw new RequiredFieldException(UPDATABLE_FIELDS[6]);
         }
     }
 
@@ -331,7 +333,7 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketId(String ticketId) {
         if (ticketId == null || ticketId.isBlank()) {
-            throw new RequiredFieldException("ticketId");
+            throw new RequiredFieldException(UPDATABLE_FIELDS[7]);
         }
     }
 

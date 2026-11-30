@@ -29,7 +29,7 @@ public class TicketMapperImpl implements TicketMapper {
     }
 
     @Override
-    public List<Tickets> ticketRequestToTicketsList(List<TicketRequest> ticketRequests) {
+    public List<Tickets> ticketRequestsToTicketsList(List<TicketRequest> ticketRequests) {
         return ticketRequests.stream().map(
                 ticketRequest -> this.modelMapper.map(ticketRequest, Tickets.class)
         ).toList();

@@ -10,7 +10,7 @@ import java.util.List;
 public interface TicketMapper {
     Tickets ticketRequestToTicket(TicketRequest ticketRequest);
     TicketResponse ticketToTicketResponse(Tickets ticket);
-    List<Tickets> ticketRequestToTicketsList(List<TicketRequest> ticketRequests);
+    List<Tickets> ticketRequestsToTicketsList(List<TicketRequest> ticketRequests);
     List<TicketResponse> ticketsToTicketsResponse(List<Tickets> tickets);
     void updateTicketFromTicketUpdateRequest(TicketUpdateRequest ticketUpdateRequest, Tickets ticket);
 }
