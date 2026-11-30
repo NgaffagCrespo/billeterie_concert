@@ -22,8 +22,12 @@ public class Tickets {
     @Column(length = 36, updatable = false, nullable = false)
     private String id;
 
+    @Column(nullable = false, unique = true)
+    private String ticketId;
+
     private String description;
 
+    @Column(nullable = false, unique = true)
     @Enumerated(EnumType.STRING)
     private TicketCategory category;
 
@@ -40,6 +44,14 @@ public class Tickets {
     private void ensureId() {
         if (this.id == null || this.id.isBlank()) {
             this.id = UUID.randomUUID().toString();
+        }
+
+        if (this.ticketId == null || this.ticketId.isBlank()) {
+            this.ticketId = UUID.randomUUID().toString() + LocalDateTime.now();
+        }
+
+        if (this.ticketStatus == null) {
+            this.ticketStatus = TicketStatus.CREATED;
         }
 
         if (this.createdAt == null) {

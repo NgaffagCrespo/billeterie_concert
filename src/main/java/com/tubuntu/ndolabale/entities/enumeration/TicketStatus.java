@@ -9,7 +9,9 @@ public enum TicketStatus {
     PAYED("PAYED"),
     PREPAID("PREPAID"),
     OPEN("OPEN"),
-    CLOSED("CLOSED");
+    CLOSED("CLOSED"),
+    CREATED("CREATED"),
+    IN_USE("IN_USE");
 
     private final String value;
 
