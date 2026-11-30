@@ -68,6 +68,19 @@ public class TicketServiceImpl implements TicketService {
     }
 
     /**
+     * Creates a lot of new tickets after validating the request values and checking
+     * @param ticketRequests list of tickets to create
+     *
+     * @return the tickets saved
+     */
+    @Override
+    public List<TicketResponse> saveManyTickets(List<TicketRequest> ticketRequests) {
+        return ticketRequests.stream().map(
+                this::saveTicket
+        ).toList();
+    }
+
+    /**
      * Retrieves the ticket matching the ticketId given in the search request.
      *
      * @param ticketSearchRequest the search criteria, ticketId is required

@@ -90,4 +90,12 @@ public interface TicketService {
      * @return the updated ticket
      */
     TicketResponse updateTicketStatus(TicketUpdateRequest ticketUpdateRequest);
+
+    /**
+     * Creates a lot of new tickets after validating the request values and checking
+     * @param ticketRequests list of tickets to create
+     *
+     * @return the tickets saved
+     */
+    List<TicketResponse> saveManyTickets(List<TicketRequest> ticketRequests);
 }
