@@ -26,6 +26,9 @@ public class Payment {
     @Column(updatable = false, nullable = false)
     private String paymentNumber;
 
+    @Column(updatable = false, nullable = false, unique = true)
+    private String paymentId;
+
     @Enumerated(EnumType.STRING)
     private PaymentMethod paymentMethod;
 
@@ -57,6 +60,10 @@ public class Payment {
     private void ensureId() {
         if (this.id == null || this.id.isBlank()) {
             this.id = UUID.randomUUID().toString();
+        }
+
+        if (this.paymentNumber == null || this.paymentNumber.isBlank()) {
+            this.paymentNumber = UUID.randomUUID().toString() + LocalDateTime.now();
         }
 
         if (this.createdAt == null) {

@@ -28,7 +28,7 @@ import java.util.List;
 @Transactional
 public class TicketServiceImpl implements TicketService {
     private static final int DESCRIPTION_MAX_LENGTH = 255;
-    private static final String[] UPDATABLE_FIELDS = {
+    private static final String[] UTILS_FIELDS = {
             "description",
             "category",
             "unitPrice",
@@ -107,7 +107,7 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse getTicketByCategory(TicketSearchRequest ticketSearchRequest) {
         checkTicketSearchRequest(ticketSearchRequest);
         if (ticketSearchRequest.category() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[1]);
+            throw new RequiredFieldException(UTILS_FIELDS[1]);
         }
         Tickets ticket = findTicketByCategory(ticketSearchRequest.category());
 
@@ -125,7 +125,7 @@ public class TicketServiceImpl implements TicketService {
     public List<TicketResponse> getTicketsByUnitPrice(TicketSearchRequest ticketSearchRequest) {
         checkTicketSearchRequest(ticketSearchRequest);
         if (ticketSearchRequest.unitPrice() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[2]);
+            throw new RequiredFieldException(UTILS_FIELDS[2]);
         }
         checkUnitPrice(ticketSearchRequest.unitPrice());
         List<Tickets> tickets = findTicketsByUnitPrice(ticketSearchRequest.unitPrice());
@@ -143,7 +143,7 @@ public class TicketServiceImpl implements TicketService {
     @Override
     public TicketResponse updateTicket(TicketUpdateRequest ticketUpdateRequest) {
         if (ticketUpdateRequest == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[5]);
+            throw new RequiredFieldException(UTILS_FIELDS[5]);
         }
         checkTicketId(ticketUpdateRequest.ticketId());
         checkTicketUpdateRequestNotEmpty(ticketUpdateRequest);
@@ -165,13 +165,13 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse updateTicketDescription(TicketUpdateRequest ticketUpdateRequest) {
         checkTicketUpdateRequestAndTicketId(ticketUpdateRequest);
         if (ticketUpdateRequest.description() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[0]);
+            throw new RequiredFieldException(UTILS_FIELDS[0]);
         }
         checkDescription(ticketUpdateRequest.description());
         int updated = ticketRepository.updateDescriptionByTicketId(
                 ticketUpdateRequest.ticketId(), ticketUpdateRequest.description());
 
-        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UPDATABLE_FIELDS[0]);
+        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UTILS_FIELDS[0]);
 
         Tickets ticketObtained = findTicketByTicketId(ticketUpdateRequest.ticketId());
 
@@ -189,7 +189,7 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse updateTicketCategory(TicketUpdateRequest ticketUpdateRequest) {
         checkTicketUpdateRequestAndTicketId(ticketUpdateRequest);
         if (ticketUpdateRequest.category() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[1]);
+            throw new RequiredFieldException(UTILS_FIELDS[1]);
         }
         Tickets ticket = findTicketByTicketId(ticketUpdateRequest.ticketId());
 
@@ -197,7 +197,7 @@ public class TicketServiceImpl implements TicketService {
 
         int updated = ticketRepository.updateCategoryByTicketId(
                 ticketUpdateRequest.ticketId(), ticketUpdateRequest.category());
-        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UPDATABLE_FIELDS[1]);
+        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UTILS_FIELDS[1]);
 
         Tickets ticketObtained = findTicketByTicketId(ticketUpdateRequest.ticketId());
 
@@ -214,12 +214,12 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse updateTicketUnitPrice(TicketUpdateRequest ticketUpdateRequest) {
         checkTicketUpdateRequestAndTicketId(ticketUpdateRequest);
         if (ticketUpdateRequest.unitPrice() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[2]);
+            throw new RequiredFieldException(UTILS_FIELDS[2]);
         }
         checkUnitPrice(ticketUpdateRequest.unitPrice());
         int updated = ticketRepository.updateUnitPriceByTicketId(
                 ticketUpdateRequest.ticketId(), ticketUpdateRequest.unitPrice());
-        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UPDATABLE_FIELDS[2]);
+        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UTILS_FIELDS[2]);
 
         Tickets ticketObtained = findTicketByTicketId(ticketUpdateRequest.ticketId());
 
@@ -236,12 +236,12 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse updateTicketStock(TicketUpdateRequest ticketUpdateRequest) {
         checkTicketUpdateRequestAndTicketId(ticketUpdateRequest);
         if (ticketUpdateRequest.stock() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[3]);
+            throw new RequiredFieldException(UTILS_FIELDS[3]);
         }
         checkStock(ticketUpdateRequest.stock());
         int updated = ticketRepository.updateStockByTicketId(
                 ticketUpdateRequest.ticketId(), ticketUpdateRequest.stock());
-        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UPDATABLE_FIELDS[3]);
+        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UTILS_FIELDS[3]);
 
         Tickets ticketObtained = findTicketByTicketId(ticketUpdateRequest.ticketId());
 
@@ -258,11 +258,11 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse updateTicketStatus(TicketUpdateRequest ticketUpdateRequest) {
         checkTicketUpdateRequestAndTicketId(ticketUpdateRequest);
         if (ticketUpdateRequest.ticketStatus() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[4]);
+            throw new RequiredFieldException(UTILS_FIELDS[4]);
         }
         int updated = ticketRepository.updateTicketStatusByTicketId(
                 ticketUpdateRequest.ticketId(), ticketUpdateRequest.ticketStatus());
-        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UPDATABLE_FIELDS[4]);
+        checkTicketUpdated(updated, ticketUpdateRequest.ticketId(), UTILS_FIELDS[4]);
 
         Tickets ticketObtained = findTicketByTicketId(ticketUpdateRequest.ticketId());
 
@@ -274,7 +274,7 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketUpdateRequestAndTicketId(TicketUpdateRequest ticketUpdateRequest) {
         if (ticketUpdateRequest == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[5]);
+            throw new RequiredFieldException(UTILS_FIELDS[5]);
         }
         checkTicketId(ticketUpdateRequest.ticketId());
     }
@@ -296,13 +296,13 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketRequest(TicketRequest ticketRequest) {
         if (ticketRequest == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[5]);
+            throw new RequiredFieldException(UTILS_FIELDS[5]);
         }
         if (ticketRequest.getCategory() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[1]);
+            throw new RequiredFieldException(UTILS_FIELDS[1]);
         }
         if (ticketRequest.getDescription() == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[0]);
+            throw new RequiredFieldException(UTILS_FIELDS[0]);
         }
         checkDescription(ticketRequest.getDescription());
         checkUnitPrice(ticketRequest.getUnitPrice());
@@ -337,7 +337,7 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketSearchRequest(TicketSearchRequest ticketSearchRequest) {
         if (ticketSearchRequest == null) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[6]);
+            throw new RequiredFieldException(UTILS_FIELDS[6]);
         }
     }
 
@@ -346,7 +346,7 @@ public class TicketServiceImpl implements TicketService {
      */
     private void checkTicketId(String ticketId) {
         if (ticketId == null || ticketId.isBlank()) {
-            throw new RequiredFieldException(UPDATABLE_FIELDS[7]);
+            throw new RequiredFieldException(UTILS_FIELDS[7]);
         }
     }
 
